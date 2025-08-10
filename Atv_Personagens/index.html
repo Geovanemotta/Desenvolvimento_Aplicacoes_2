@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bob Esponja Wiki</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Bob Esponja Wiki</h1>
+        <nav>
+            <a href="#">Personagens</a>
+            <a href="#">Episódios</a>
+            <a href="#">Localizações</a>
+        </nav>
+    </header>
+
+    <section class="busca">
+        <input type="text" placeholder="Pesquisar personagens...">
+        <button>Pesquisar</button>
+    </section>
+
+    <main>
+        <h2>Personagens</h2>
+        <div class="lista-personagens">
+
+            <div class="card">
+                <img src="images/bob-esponja.jpeg" alt="Bob Esponja">
+                <h3>Bob Esponja</h3>
+                <p>Um esponja do mar otimista que vive em um abacaxi no fundo do mar.</p>
+                <a href="https://pt.wikipedia.org/wiki/Bob_Esponja_Cal%C3%A7a_Quadrada" target="_blank">Saiba mais</a>
+            </div>
+
+            <div class="card">
+                <img src="images/patrick-estrela.jpeg" alt="Patrick Estrela">
+                <h3>Patrick Estrela</h3>
+                <p>O melhor amigo do Bob Esponja, uma estrela-do-mar rosa e preguiçosa.</p>
+                <a href="https://pt.wikipedia.org/wiki/Patrick_Estrela" target="_blank">Saiba mais</a>
+            </div>
+
+            <div class="card">
+                <img src="images/lula-molusco.jpeg" alt="Lula Molusco">
+                <h3>Lula Molusco</h3>
+                <p>Vizinho e colega de trabalho de Bob Esponja, rabugento e músico.</p>
+                <a href="https://pt.wikipedia.org/wiki/Lula_Molusco" target="_blank">Saiba mais</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const input = document.querySelector(".busca input");
+        const cards = document.querySelectorAll(".card");
+
+        input.addEventListener("input", function() {
+            const filtro = input.value.toLowerCase();
+            cards.forEach(card => {
+                const nome = card.querySelector("h3").textContent.toLowerCase();
+                if (nome.includes(filtro)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+
+</html>
